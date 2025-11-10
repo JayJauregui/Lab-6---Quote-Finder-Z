@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="/style.css">
+
+  <title>Famous Quotes</title>
+</head>
+<body class="text-center">
+
+  <%- include("partials/header.ejs") %>
+
+  <div class="d-flex flex-wrap justify-content-between p-2 shadow">
+
+    <!-- Keyword search card -->
+<div class="card col flex-fill p-2 m-2 shadow">
+  <form id="keywordForm" action="/searchByKeyword" method="GET" novalidate>
+    <label class="form-label">Search By Keyword:</label>
+    <input id="keywordInput" type="text" name="keyword" class="form-control d-inline w-auto">
+    <button class="btn btn-outline-primary mt-2">Submit</button>
+    <div id="keywordError" class="text-danger mt-2 d-none">
+      Keyword must be at least 3 characters.
+    </div>
+  </form>
+</div>
+
+    <div class="card col flex-fill p-2 m-2 shadow">
+      <form action="/searchByAuthor" method="GET">
+        <label class="form-label">Search By Author:</label>
+        <select name="authorId" class="form-select d-inline w-auto">
+          <% for (let authorRow of authorRows) { %>
+            <option value="<%=authorRow.authorId%>">
+              <%=authorRow.firstName%> <%=authorRow.lastName%>
+            </option>
+          <% } %>
+        </select>
+        <button class="btn btn-outline-primary mt-2">Submit</button>
+      </form>
+    </div>
+
+    <div class="card col flex-fill p-2 m-2 shadow">
+      <form action="/searchByCategory" method="GET">
+        <label class="form-label">Search by Category:</label>
+        <select name="categoryName" class="form-select d-inline w-auto">
+          <% for (let catRow of categoryRows) { %>
+            <option value="<%=catRow.category%>"><%=catRow.category%></option>
+          <% } %>
+        </select>
+        <button class="btn btn-outline-primary mt-2">Submit</button>
+      </form>
+    </div>
+
+    <div class="card col flex-fill p-2 m-2 shadow">
+      <form action="/searchByLikes" method="GET">
+        <label class="form-label d-block">Search by Likes:</label>
+        <div class="d-inline-flex gap-2 align-items-center">
+          <span>From</span>
+          <input type="number" name="bottomLikes" min="0" max="1000" placeholder="#" class="form-control d-inline w-auto">
+          <span>To</span>
+          <input type="number" name="topLikes" min="0" max="1000" placeholder="#" class="form-control d-inline w-auto">
+        </div>
+        <button class="btn btn-outline-primary mt-2">Submit</button>
+      </form>
+    </div>
+
+  </div>
+
+  <%- include("partials/footer.ejs") %>
+
+  <script>
+  const keywordForm  = document.getElementById('keywordForm');
+  const keywordInput = document.getElementById('keywordInput');
+  const keywordError = document.getElementById('keywordError');
+
+  function handleKeywordSubmit(event) {
+    const keywordValue = keywordInput.value.trim();
+    const tooShort = keywordValue.length < 3;
+
+    if (tooShort) {
+      event.preventDefault();
+
+      keywordError.classList.remove('d-none');
+    } else {
+      keywordError.classList.add('d-none');
+    }
+  }
+
+  keywordForm.addEventListener('submit', handleKeywordSubmit);
+</script>
+</body>
+</html>
